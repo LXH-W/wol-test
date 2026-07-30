@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络唤醒测试</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header id="mainHeader">
+            <h1>🔌 批量网络唤醒测试工具</h1>
+            <div class="header-info" id="headerInfo" style="display: none;">
+                <span id="totalDevices">设备总数: 0</span>
+                <span id="testCountInfo">测试次数: 0</span>
+                <span id="runningStatus" class="status-badge"></span>
+            </div>
+        </header>
+
+        <!-- 配置页面 -->
+        <div id="configPage" class="page">
+            <div class="control-panel">
+                <div class="form-grid-2col">
+                    <div class="form-group">
+                        <label>系统类型</label>
+                        <select id="systemType">
+                            <option value="1">Linux</option>
+                            <option value="2">Windows</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>测试次数</label>
+                        <input type="number" id="testCount" value="1000" min="1" max="2000">
+                    </div>
+                    <div class="form-group">
+                        <label>起始IP</label>
+                        <input type="text" id="startIp" placeholder="192.168.1.1" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>结束IP</label>
+                        <input type="text" id="endIp" placeholder="192.168.1.254" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="username" placeholder="管理员账号" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="text" id="password" placeholder="密码" value="">
+                    </div>
+                    <div class="form-group">
+                        <label>网口名称</label>
+                        <input type="text" id="interfaceName" placeholder="能正常获取IP" value="">
+                    </div>
+                </div>
+                <div class="button-group-center">
+                    <button id="startBtn" class="btn btn-primary">▶ 启动测试</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设备页面 -->
+        <div id="devicePage" class="page" style="display: none;">
+            <div class="device-toolbar">
+                <div class="toolbar-left">
+                    <button id="stopBtn" class="btn btn-danger">⏹ 停止测试</button>
+                    <button id="refreshBtn" class="btn btn-secondary">🔄 刷新</button>
+                </div>
+            </div>
+
+            <!-- 设备卡片网格 -->
+            <div id="deviceGrid" class="device-grid">
+                <!-- 动态渲染 -->
+            </div>
+
+            <!-- 分页控件 -->
+            <div id="pagination" class="pagination">
+                <!-- 动态渲染 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 停止测试时的加载遮罩 -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>正在停止测试，请稍候...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

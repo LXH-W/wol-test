@@ -1,0 +1,589 @@
+/* ========================================
+   全局重置样式
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   页面背景 - 紫色渐变背景
+   ======================================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 紫色渐变 */
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ========================================
+   主容器 - 白色圆角卡片
+   ======================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    padding: 30px;
+}
+
+/* ========================================
+   顶部标题栏
+   ======================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+/* 标题文字 */
+header h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+/* 标题右侧信息区域（设备总数/测试次数/状态） */
+.header-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* 状态徽章 - 基础样式 */
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 状态徽章 - 扫描中（蓝色 + 转圈动画） */
+.status-badge.scanning {
+    background: #4299e1;
+    color: white;
+}
+
+/* 状态徽章 - 运行中（黄色） */
+.status-badge.running {
+    background: #ffd93d;
+    color: #333;
+}
+
+/* 状态徽章 - 测试完成（绿色） */
+.status-badge.completed {
+    background: #48bb78;
+    color: white;
+}
+
+/* 转圈动画 */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 8px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+/* ========================================
+   页面切换动画
+   ======================================== */
+.page {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   控制面板容器（配置页面背景框）
+   ======================================== */
+.control-panel {
+    background: #f8f9fa;
+    border-radius: 20px;
+    padding: 60px;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   表单网格 - 自适应布局（旧版本，保留）
+   ======================================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   表单网格 - 两列固定布局（当前配置页使用）
+   系统类型 | 测试次数
+   起始IP  | 结束IP
+   用户名  | 密码
+   网口名称|
+   ======================================== */
+.form-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 固定两列 */
+    gap: 20px 40px; /* 行间距20px，列间距40px */
+    max-width: 500px; /* 最大宽度，居中显示 */
+    margin: 0 auto 35px;
+}
+
+/* 表单单项组（label + input） */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 表单标签文字 */
+.form-group label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+/* 表单输入框和下拉选择框 */
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+/* 表单输入框 - 聚焦状态（高亮边框） */
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* ========================================
+   按钮组 - 左对齐（保留）
+   ======================================== */
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   按钮组 - 居中对齐（配置页启动按钮使用）
+   ======================================== */
+.button-group-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* ========================================
+   通用按钮样式
+   ======================================== */
+.btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* 按钮悬停效果 - 上浮+阴影 */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 主按钮 - 紫色（启动测试） */
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a67d8;
+}
+
+/* 危险按钮 - 红色（停止测试） */
+.btn-danger {
+    background: #f56565;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e53e3e;
+}
+
+/* 次要按钮 - 灰色（刷新） */
+.btn-secondary {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e0;
+}
+
+/* 按钮禁用状态 */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   设备页面工具栏（停止/刷新 + 状态信息）
+   ======================================== */
+.device-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+/* 工具栏左侧（停止/刷新按钮） */
+.toolbar-left {
+    display: flex;
+    gap: 10px;
+}
+
+/* 工具栏右侧（设备总数/测试次数/状态徽章） */
+.toolbar-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* 统计徽章（工具栏右侧的信息标签） */
+.stat-badge {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background: white;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+/* 统计徽章 - 运行中（黄色） */
+.stat-badge.status-running {
+    background: #ffd93d;
+    color: #333;
+    border-color: #ffd93d;
+}
+
+/* 统计徽章 - 成功（绿色） */
+.stat-badge.status-success {
+    background: #c6f6d5;
+    color: #22543d;
+    border-color: #9ae6b4;
+}
+
+/* 统计徽章 - 空闲（灰色） */
+.stat-badge.status-idle {
+    background: #e2e8f0;
+    color: #4a5568;
+    border-color: #e2e8f0;
+}
+
+/* ========================================
+   设备卡片网格（设备列表）
+   ======================================== */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    min-height: 200px;
+}
+
+/* 单个设备卡片 */
+.device-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s;
+}
+
+/* 设备卡片悬停效果 */
+.device-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+}
+
+/* 设备卡片头部（IP + 状态标签） */
+.device-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 12px;
+}
+
+/* 设备IP地址 */
+.device-card .ip-address {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* 设备状态标签（卡片右上角） */
+.device-card .status-indicator {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 状态颜色 - 空闲（灰） */
+.status-idle { background: #e2e8f0; color: #4a5568; }
+/* 状态颜色 - 测试中（黄 + 闪烁动画） */
+.status-testing { background: #fefcbf; color: #975a16; animation: pulse 1.5s ease-in-out infinite; }
+/* 状态颜色 - 成功（绿） */
+.status-success { background: #c6f6d5; color: #22543d; }
+/* 状态颜色 - 失败（红） */
+.status-fail { background: #fed7d7; color: #9b2c2c; }
+
+/* 测试中状态的闪烁动画 */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* 设备卡片内容区 */
+.device-card .card-body {
+    margin: 12px 0;
+}
+
+/* 信息行（MAC地址/测试次数/成功/失败） */
+.device-card .info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+/* 信息行标签（左侧灰色文字） */
+.device-card .info-item .label {
+    color: #a0aec0;
+}
+
+/* MAC地址显示（等宽字体背景框） */
+.device-card .mac-address {
+    font-family: monospace;
+    font-size: 13px;
+    color: #2d3748;
+    background: #f7fafc;
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+/* 进度条背景 */
+.device-card .progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #edf2f7;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: visible;
+    position: relative;
+}
+
+/* 进度条填充 */
+.device-card .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.5s;
+    border-radius: 10px;
+}
+
+/* 进度条百分比文字 */
+.device-card .progress-text {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5568;
+    z-index: 1;
+}
+
+/* 设备消息提示文字 */
+.device-card .message {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #718096;
+    word-break: break-all;
+}
+
+/* ========================================
+   分页控件
+   ======================================== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* 分页按钮 */
+.pagination button {
+    padding: 8px 16px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* 当前页码高亮 */
+.pagination button.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   空状态提示（暂无设备时显示）
+   ======================================== */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #a0aec0;
+}
+
+.empty-state .icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+}
+
+.empty-state h3 {
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   响应式 - 移动端适配（屏幕宽度<=768px）
+   ======================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    /* 标题栏改为纵向排列 */
+    header {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+    }
+    
+    /* 表单改为单列 */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 设备卡片改为单列 */
+    .device-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 工具栏改为纵向排列 */
+    .device-toolbar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+    
+    .toolbar-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   停止测试时的加载遮罩层
+   ======================================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    background: white;
+    padding: 40px 60px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.loading-content .spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #e2e8f0;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.loading-content p {
+    font-size: 16px;
+    color: #4a5568;
+    margin: 0;
+}
