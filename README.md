@@ -31,8 +31,7 @@ UI:
 ### 方式一：源码运行（开发模式）
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/LKH-W/wol-test.git
+# 1. 下载代码
 
 # 2. 安装依赖
 pip install -r requirements.txt
@@ -44,8 +43,7 @@ python app.py
 
 ### 方式二：打包为独立可执行文件（无 Python 环境也可运行）
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/LKH-W/wol-test.git
+# 1. 下载代码
 
 # 2. 安装依赖
 pip install -r requirements.txt
