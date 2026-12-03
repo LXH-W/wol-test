@@ -142,40 +142,47 @@ def test_linux_wake_on_lan(ip, username, password, interface_name, total_test_co
             break
 
         else:
-            # 等待60秒，确保设备关机完成
-            # time.sleep(60)
-            for _ in range(12):
-                time.sleep(5)
-                # 检查停止信号
-                if stop_event.is_set():
-                    stopped = True
+            for attempt in range(1,7):
+                # 等待60秒，确保设备关机完成
+                for _ in range(12):
+                    time.sleep(5)
+                    # 检查停止信号
+                    if stop_event.is_set():
+                        stopped = True
+                        break
+
+                if stopped:
+                    logger.warning(f"{ip}设备在第{count}次关机后, 被手动停止测试")
+                    fail_count += 1
+                    update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次关机后, 被手动停止测试")
                     break
 
-            if stopped:
-                logger.warning(f"{ip}设备在第{count}次关机后, 被手动停止测试")
-                fail_count += 1
-                update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次关机后, 被手动停止测试")
-                break
+                update_device_status(ip, "testing", message="发送唤醒包...")
+                for _ in range(2):
+                    send_magic_packet(mac_address, port=9)
+                    time.sleep(3)
 
-            for n in range(2):
-                send_magic_packet(mac_address, port=9)
-                time.sleep(2)
+                # 等待60秒，确保设备开机完成
+                for _ in range(12):
+                    time.sleep(5)
+                    # 检查停止信号
+                    if stop_event.is_set():
+                        stopped = True
+                        break
 
-            update_device_status(ip, "testing", message="发送唤醒包...")
-
-            # # 等待60秒，确保设备开机完成
-            # time.sleep(60)
-            for _ in range(12):
-                time.sleep(5)
-                # 检查停止信号
-                if stop_event.is_set():
-                    stopped = True
+                if stopped:
+                    logger.warning(f"{ip}设备在第{count}次唤醒后, 被手动停止测试")
+                    fail_count += 1
+                    update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次唤醒后, 被手动停止测试")
                     break
 
+                if scan_online_devices(ip, ip):
+                    break
+                else:
+                    logger.error(f"{ip}--{mac_address}唤醒失败--{attempt}，重新尝试唤醒中...")
+                    update_device_status(ip, "testing", message=f"唤醒失败--{attempt}，重新尝试唤醒中...")
+
             if stopped:
-                logger.warning(f"{ip}设备在第{count}次唤醒后, 被手动停止测试")
-                fail_count += 1
-                update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次唤醒后, 被手动停止测试")
                 break
 
             if scan_online_devices(ip, ip):
@@ -234,40 +241,47 @@ def test_windows_wake_on_lan(ip, username, password, interface_name, total_test_
             break
 
         else:
-            # 等待60秒，确保设备关机完成
-            # time.sleep(60)
-            for _ in range(12):
-                time.sleep(5)
-                # 检查停止信号
-                if stop_event.is_set():
-                    stopped = True
+            for attempt in range(1,7):
+                # 等待60秒，确保设备关机完成
+                for _ in range(12):
+                    time.sleep(5)
+                    # 检查停止信号
+                    if stop_event.is_set():
+                        stopped = True
+                        break
+
+                if stopped:
+                    logger.warning(f"{ip}设备在第{count}次关机后, 被手动停止测试")
+                    fail_count += 1
+                    update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次关机后, 被手动停止测试")
                     break
 
-            if stopped:
-                logger.warning(f"{ip}设备在第{count}次关机后, 被手动停止测试")
-                fail_count += 1
-                update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次关机后, 被手动停止测试")
-                break
+                update_device_status(ip, "testing", message="发送唤醒包...")
+                for _ in range(2):
+                    send_magic_packet(mac_address, port=9)
+                    time.sleep(3)
 
-            for n in range(2):
-                send_magic_packet(mac_address, port=9)
-                time.sleep(2)
+                # 等待60秒，确保设备开机完成
+                for _ in range(12):
+                    time.sleep(5)
+                    # 检查停止信号
+                    if stop_event.is_set():
+                        stopped = True
+                        break
 
-            update_device_status(ip, "testing", message="发送唤醒包...")
-
-            # # 等待60秒，确保设备开机完成
-            # time.sleep(60)
-            for _ in range(12):
-                time.sleep(5)
-                # 检查停止信号
-                if stop_event.is_set():
-                    stopped = True
+                if stopped:
+                    logger.warning(f"{ip}设备在第{count}次唤醒后, 被手动停止测试")
+                    fail_count += 1
+                    update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次唤醒后, 被手动停止测试")
                     break
 
+                if scan_online_devices(ip, ip):
+                    break
+                else:
+                    logger.error(f"{ip}--{mac_address}唤醒失败--{attempt}，重新尝试唤醒中...")
+                    update_device_status(ip, "testing", message=f"唤醒失败--{attempt}，重新尝试唤醒中...")
+
             if stopped:
-                logger.warning(f"{ip}设备在第{count}次唤醒后, 被手动停止测试")
-                fail_count += 1
-                update_device_status(ip, "fail", fail=fail_count, message=f"第{count}次唤醒后, 被手动停止测试")
                 break
 
             if scan_online_devices(ip, ip):
